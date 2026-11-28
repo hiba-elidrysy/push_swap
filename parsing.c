@@ -194,5 +194,5 @@ int is_flag(char *str)
             return (i);
         i++;
     }
-    return (0);
+    return (-1);
 }

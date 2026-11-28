@@ -10,7 +10,7 @@ int main(int argc, char **argv)
     t_list *heada;
     t_list *headb;
     int ops = 0;
-    t_mode flags;
+    int flags;
     
     if (argc < 2)
         return (0);
@@ -18,11 +18,17 @@ int main(int argc, char **argv)
     heada = NULL;
     headb = NULL;
     flags = is_flag(argv[1]);
-    if(flags)
+    ft_printf("flags 1: %d\n", flags);
+    if(flags >= 0)
         total = ft_strjoin((const char**)argv, argc, 2);
     else
+    {
+        printf("it is not a flag!\n");
         total = ft_strjoin((const char**)argv, argc, 1);
+        flags = 0;
+    }
 
+    ft_printf("flags 2: %u\n", flags);
     if(!total)
         return (0);
     if (total)

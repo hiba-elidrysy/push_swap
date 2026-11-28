@@ -22,5 +22,7 @@ float compute_disorder(t_list *head)
         }
         head = head->next;
     }
+    if (total_pairs == 0)
+            return (0);
     return ((float)mistakes / total_pairs);
 }
