@@ -12,6 +12,7 @@ float compute_disorder(t_list *head)
 
     while(head)
     {
+        next = head->next;
         while(next)
         {
             total_pairs++;
@@ -21,5 +22,5 @@ float compute_disorder(t_list *head)
         }
         head = head->next;
     }
-    return ((float)(mistakes / total_pairs));
+    return ((float)mistakes / total_pairs);
 }
