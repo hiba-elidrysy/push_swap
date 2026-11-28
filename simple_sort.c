@@ -1,0 +1,98 @@
+#include "push_swap.h"
+
+static int	find_max(t_list *head)
+{
+	int	i;
+	int	pos;
+	int	max;
+
+	i = 0;
+	pos = 0;
+	max = head->data;
+	while (head)
+	{
+		if (head->data > max)
+		{
+			max = head->data;
+			pos = i;
+		}
+		head = head->next;
+		i++;
+	}
+	return (pos);
+}
+
+static int	fits(int last, int top, int x)
+{
+	if (last > top)
+		return (last >= x && x >= top);
+	return (x >= top || x <= last);
+}
+
+static int	fit_index(t_list *head, int x)
+{
+	t_list	*cur;
+	t_list	*last;
+	int		bottom;
+	int		i;
+
+	last = head;
+	while (last->next)
+		last = last->next;
+	bottom = last->data;
+	cur = head;
+	i = 0;
+	while (cur->next && !fits(bottom, cur->data, x))
+	{
+		bottom = cur->data;
+		cur = cur->next;
+		i++;
+	}
+	return (i);
+}
+
+static int	rotate_to(t_list **headb, t_list **heada, int pos)
+{
+	int	ops;
+	int	size;
+
+	ops = 0;
+	size = list_size(*headb);
+	if (pos > size / 2)
+	{
+		pos = size - pos;
+		while (pos > 0)
+        {
+			ops += RRB;
+            pos--;
+        }
+	}
+	else
+	{
+		while (pos > 0)
+        {
+			ops += RB;
+            pos--;
+        }
+	}
+	return (ops);
+}
+
+int	insertion_sort(t_list **heada, t_list **headb)
+{
+	int	ops;
+
+	ops = 0;
+	if (*heada)
+		ops += ft_push(headb, heada, 'b');
+	while (*heada)
+	{
+		ops += rotate_to(headb, heada, fit_index(*headb, (*heada)->data));
+		ops += PB;
+	}
+	if (*headb)
+		ops += rotate_to(headb, heada, find_max(*headb));
+	while (*headb)
+		ops += PA;
+	return (ops);
+}

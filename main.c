@@ -42,10 +42,12 @@ int main(int argc, char **argv)
     show_list(heada);
     
 
-    ft_printf("flag %d\n", flags);
+    // ft_printf("flag %d\n", flags);
     ft_printf("-----After sorting------\n");
     ops = ft_sorting(&heada, &headb, flags);
     show_list(heada);
+    // show_list(headb);
+
 
     ft_printf("number of ops : %d\n", ops);
     ft_printf("size of stack a : %d\n", list_size(heada));
