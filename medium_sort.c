@@ -1,8 +1,7 @@
 #include "push_swap.h"
 #include "push_swap.h"
 
-// version 1
-int num_chunks(int size)
+int count_chunks(int size)
 {
     int i;
     i = 1;
@@ -13,63 +12,144 @@ int num_chunks(int size)
         i++;
     }
 }
-void find_min(t_list *head, int *min)
+
+int count_smaller(t_list *head, int data)
 {
-    *min = head->data;
+    int count;
+
+    count = 0;
+    while (head)
+    {
+        if(head->data < data)
+            count++;
+        head = head->next;
+    }
+    return (count);
+}
+
+void rank_it(t_list *head)
+{
+    t_list *tmp;
+
+    tmp = head;
     while(head)
     {
-        if (head->data < *min)
-            *min = head->data;
+        head->rank = count_smaller(tmp, head->data);
         head = head->next;
     }
 }
-int in_chunk(int x, int min, int max)
-{
-    if (x >= min && x <= max)
-        return (1);
-    return (0);
-}
+
 int medium_sort(t_list **heada, t_list **headb)
 {
+    int num_chunks;
     int size;
-    int ops;
-    int chunks;
-    int chunk;
-    int min;
-    int max;
-    int i;
-    ops = 0;
+    t_list *tmp;
+
     size = list_size(*heada);
-    printf("size : %d\n", size);
-    chunks = num_chunks(size);
-	printf("num of chunks %d\n", chunks);
-    chunk = 1;
-    find_min(*heada, &min);
-    while(*heada && chunk <= chunks)
+    num_chunks = count_chunks(size);
+
+    rank_it(*heada);
+    tmp = *heada;
+    while (tmp)
     {
-        if (size % chunks != 0)
-            i = (size / chunks) + 1;
-        else
-            i = size / chunks;
-        ft_printf("i : %d\n", i);
-        while(*heada && i > 0)
-        {
-            if(in_chunk((*heada)->data, min, max))
-            {
-                ops += PB;
-                i--;
-            }
-            // else
-            //     ops += RA;
-        }
-        min = min + chunks;
-        max = min + chunks;
-        chunk++;
+        printf("data : %d and rank : %d\n", tmp->data, tmp->rank);
+        tmp = tmp->next;
     }
-    ft_printf("========\n");
-    show_list(*headb);
-    return (ops);
+
+
+    printf("num chunks : %d\n", num_chunks);
+    return (0);
 }
+
+
+
+
+
+
+
+
+
+
+
+// version 1
+// int num_chunks(int size)
+// {
+//     int i;
+//     i = 1;
+//     while(i <= size)
+//     {
+//         if(i * i >= size)
+//             return (i);
+//         i++;
+//     }
+//     return(i);
+// }
+// void find_min(t_list *head, int *min)
+// {
+//     *min = head->data;
+//     while(head)
+//     {
+//         if (head->data < *min)
+//             *min = head->data;
+//         head = head->next;
+//     }
+// }
+// int in_chunk(int x, int min, int max)
+// {
+//     if (x >= min && x <= max)
+//         return (1);
+//     return (0);
+// }
+// int medium_sort(t_list **heada, t_list **headb)
+// {
+//     int size;
+//     int ops;
+//     int size_a;
+//     int chunks;
+//     int chunk;
+//     int min;
+//     int max;
+//     int i;
+//     int tmp;
+//     ops = 0;
+//     size = list_size(*heada);
+//     printf("size : %d\n", size);
+//     chunks = num_chunks(size);
+// 	printf("num of chunks %d\n", chunks);
+//     chunk = 1;
+//     find_min(*heada, &min);
+//     if (size % chunks != 0)
+//         i = (size / chunks) + 1;
+//     else
+//         i = size / chunks;
+//     tmp = i;
+//     max = min + i - 1;
+//     while(*heada && chunk <= chunks)
+//     {
+//         ft_printf("i : %d\n", i);
+//         ft_printf("max : %d\n", max);
+//         ft_printf("min : %d\n", min);
+//         size_a = list_size(*heada);
+//         while(*heada && size_a > 0 && i > 0)
+//         {
+//             if(in_chunk((*heada)->data, min, max))
+//             {
+//                 ops += PB;
+//                 i--;
+//             }
+//             else
+//                 ops += RA;
+//             size_a--;
+//         }
+//         i = tmp;
+//         min = min + tmp;
+//         max = max + tmp;
+//         chunk++;
+//     }
+//     ft_printf("========\n");
+//     show_list(*headb);
+//     return (ops);
+// }
 
 
 

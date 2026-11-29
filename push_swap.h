@@ -13,6 +13,7 @@ typedef struct s_list t_list;
 typedef struct s_list
 {
     int data;
+    int rank;
     t_list  *next;
 }   t_list;
 
