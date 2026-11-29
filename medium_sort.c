@@ -46,55 +46,6 @@ int in_range(int rank, int min, int max)
     return (0);
 }
 
-static int	find_max(t_list *head, int size)
-{
-	int	i;
-	int	pos;
-	int	max;
-
-	i = 0;
-	pos = 0;
-	max = head->data;
-	while (head && size > 0)
-	{
-		if (head->data > max)
-		{
-			max = head->data;
-			pos = i;
-		}
-		head = head->next;
-        size--;
-		i++;
-	}
-	return (pos);
-}
-
-static int	rotate_to(t_list **headb, t_list **heada, int pos)
-{
-	int	ops;
-	int	size;
-
-	ops = 0;
-	size = list_size(*headb);
-	if (pos > size / 2)
-	{
-		pos = size - pos;
-		while (pos > 0)
-        {
-			ops += RRB;
-            pos--;
-        }
-	}
-	else
-	{
-		while (pos > 0)
-        {
-			ops += RB;
-            pos--;
-        }
-	}
-	return (ops);
-}
 
 int count_chunk_size(int size, int num_chunks)
 {
@@ -141,12 +92,12 @@ int medium_sort(t_list **heada, t_list **headb)
     size = list_size(*heada);
     num_chunks = count_chunks(size);
     chunk_size = count_chunk_size(size, num_chunks);
-    ops = put_chunks(heada, headb, &size, &num_chunks, &chunk_size);
     rank_it(*heada);
+    ops = put_chunks(heada, headb, &size, &num_chunks, &chunk_size);
     // phase 2: finding the max in each chunk then put it in stack a, we repeat this until the chunk in empty then we move to the next one utill the stack b is empty
     while (*headb)
     {
-        ops += rotate_to(headb, heada, find_max(*headb, list_size(*headb)));
+        ops += rotate_to(headb, heada, find_max(*headb));
         ops += PA;
     }
     return (ops);

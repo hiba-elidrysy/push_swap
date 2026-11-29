@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int	find_max(t_list *head)
+int	find_max(t_list *head)
 {
 	int	i;
 	int	pos;
@@ -51,7 +51,7 @@ static int	fit_index(t_list *head, int x)
 	return (i);
 }
 
-static int	rotate_to(t_list **headb, t_list **heada, int pos)
+int	rotate_to(t_list **headb, t_list **heada, int pos)
 {
 	int	ops;
 	int	size;

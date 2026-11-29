@@ -84,6 +84,12 @@ int bubble_sort(t_list **heada, t_list **headb);
 int medium_sort(t_list **heada, t_list **headb);
 
 
+int	find_max(t_list *head);
+int	rotate_to(t_list **headb, t_list **heada, int pos);
+
+
+
+
 int is_flag(char *str);
 int ft_adaptive(t_list **heada, t_list **headb);
 int ft_sorting(t_list **heada, t_list **headb, t_mode flags);
