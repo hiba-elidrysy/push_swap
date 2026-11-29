@@ -39,26 +39,67 @@ void rank_it(t_list *head)
     }
 }
 
+int in_range(int rank, int min, int max)
+{
+    if(rank >= min && rank <= max)
+        return (1);
+    return (0);
+}
+
 int medium_sort(t_list **heada, t_list **headb)
 {
     int num_chunks;
     int size;
+    int chunk_size;
+    int chunk;
+    int min;
+    int max;
+    int ops;
+    int tmp_size;
     t_list *tmp;
 
+    ops = 0;
     size = list_size(*heada);
     num_chunks = count_chunks(size);
+    if (size % num_chunks == 0)
+        chunk_size = size / num_chunks;
+    else
+        chunk_size = (size / num_chunks) + 1;
+    printf("num chunks : %d and chunk size : %d\n", num_chunks, chunk_size);
 
     rank_it(*heada);
+    // reviewing the rank function
     tmp = *heada;
     while (tmp)
     {
         printf("data : %d and rank : %d\n", tmp->data, tmp->rank);
         tmp = tmp->next;
     }
+    chunk = 1;
+    min = 0;
+    max = min + chunk_size - 1;
+    while(chunk <= num_chunks)
+    {
+        printf("chunk %d=====\n", chunk);
+        printf("min %d max %d\n", min, max);
+        tmp_size = chunk_size;
+        while(*heada && tmp_size > 0)
+        {
+            if(in_range((*heada)->rank, min, max))
+            {
+                ops += PB;
+                tmp_size--;
+            }
+            else
+                ops += RA;
+        }
+        show_list(*headb);
+        min += chunk_size;
+        max = min + chunk_size - 1;
+        chunk++;
+    }
 
-
-    printf("num chunks : %d\n", num_chunks);
-    return (0);
+    return (ops);
 }
 
 
