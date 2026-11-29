@@ -1,5 +1,4 @@
 #include "push_swap.h"
-#include "push_swap.h"
 
 int count_chunks(int size)
 {
@@ -11,6 +10,7 @@ int count_chunks(int size)
             return (i);
         i++;
     }
+    return (i);
 }
 
 int count_smaller(t_list *head, int data)
@@ -46,46 +46,79 @@ int in_range(int rank, int min, int max)
     return (0);
 }
 
-int medium_sort(t_list **heada, t_list **headb)
+static int	find_max(t_list *head, int size)
 {
-    int num_chunks;
-    int size;
-    int chunk_size;
+	int	i;
+	int	pos;
+	int	max;
+
+	i = 0;
+	pos = 0;
+	max = head->data;
+	while (head && size > 0)
+	{
+		if (head->data > max)
+		{
+			max = head->data;
+			pos = i;
+		}
+		head = head->next;
+        size--;
+		i++;
+	}
+	return (pos);
+}
+
+static int	rotate_to(t_list **headb, t_list **heada, int pos)
+{
+	int	ops;
+	int	size;
+
+	ops = 0;
+	size = list_size(*headb);
+	if (pos > size / 2)
+	{
+		pos = size - pos;
+		while (pos > 0)
+        {
+			ops += RRB;
+            pos--;
+        }
+	}
+	else
+	{
+		while (pos > 0)
+        {
+			ops += RB;
+            pos--;
+        }
+	}
+	return (ops);
+}
+
+int count_chunk_size(int size, int num_chunks)
+{
+    if (size % num_chunks == 0)
+        return (size / num_chunks);
+    return ((size / num_chunks) + 1);
+}
+
+int put_chunks(t_list **heada, t_list **headb, int *size, int *num_chunks, int *chunk_size)
+{
+    int ops;
     int chunk;
     int min;
-    int max;
-    int ops;
     int tmp_size;
-    t_list *tmp;
 
     ops = 0;
-    size = list_size(*heada);
-    num_chunks = count_chunks(size);
-    if (size % num_chunks == 0)
-        chunk_size = size / num_chunks;
-    else
-        chunk_size = (size / num_chunks) + 1;
-    printf("num chunks : %d and chunk size : %d\n", num_chunks, chunk_size);
-
-    rank_it(*heada);
-    // reviewing the rank function
-    tmp = *heada;
-    while (tmp)
-    {
-        printf("data : %d and rank : %d\n", tmp->data, tmp->rank);
-        tmp = tmp->next;
-    }
     chunk = 1;
     min = 0;
-    max = min + chunk_size - 1;
-    while(chunk <= num_chunks)
+    while(chunk++ <= *num_chunks)
     {
-        printf("chunk %d=====\n", chunk);
-        printf("min %d max %d\n", min, max);
-        tmp_size = chunk_size;
+        tmp_size = *chunk_size;
         while(*heada && tmp_size > 0)
         {
-            if(in_range((*heada)->rank, min, max))
+            if(in_range((*heada)->rank, min, min + *chunk_size - 1))
             {
                 ops += PB;
                 tmp_size--;
@@ -93,12 +126,29 @@ int medium_sort(t_list **heada, t_list **headb)
             else
                 ops += RA;
         }
-        show_list(*headb);
-        min += chunk_size;
-        max = min + chunk_size - 1;
-        chunk++;
+        min += *chunk_size;
     }
+    return (ops);
+}
 
+int medium_sort(t_list **heada, t_list **headb)
+{
+    int num_chunks;
+    int size;
+    int chunk_size;
+    int ops;
+    // phase 1 : add to each element of the list its rank to make the chunking easier and then puting the chunks in stack b
+    size = list_size(*heada);
+    num_chunks = count_chunks(size);
+    chunk_size = count_chunk_size(size, num_chunks);
+    ops = put_chunks(heada, headb, &size, &num_chunks, &chunk_size);
+    rank_it(*heada);
+    // phase 2: finding the max in each chunk then put it in stack a, we repeat this until the chunk in empty then we move to the next one utill the stack b is empty
+    while (*headb)
+    {
+        ops += rotate_to(headb, heada, find_max(*headb, list_size(*headb)));
+        ops += PA;
+    }
     return (ops);
 }
 
