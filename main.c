@@ -10,6 +10,7 @@ void free_char_nums(char **str)
     free(str);
 }
 
+void show_bench(t_list *heada, int *tab)
 
 int main(int argc, char **argv)
 {
@@ -22,6 +23,9 @@ int main(int argc, char **argv)
     t_list *headb;
     int ops = 0;
     t_mode flags;
+    int is_bench;
+
+    is_bench = 0;
     
     if (argc < 2)
         return (0);
@@ -30,8 +34,35 @@ int main(int argc, char **argv)
     headb = NULL;
     flags = is_flag(argv[1]);
     // ft_printf("flags 1: %d\n", flags);
-    if(flags >= 0 && flags <= 4)
-        total = ft_strjoin((const char**)argv, argc, 2);
+
+    if(flags == bench)
+    {
+        is_bench = 1;
+        flags = is_flag(argv[2]);
+        if(flags >= 0 && flags <= 4)
+            total = ft_strjoin((const char**)argv, argc, 3);
+        else
+        {
+            // printf("it is not a flag!\n");
+            total = ft_strjoin((const char**)argv, argc, 2);
+            flags = 4;
+        }
+    }
+    else if(flags >= 0 && flags <= 4)
+    {
+        flags = is_flag(argv[2]);
+        if(flags == bench)
+        {
+            is_bench = 1;
+            total = ft_strjoin((const char**)argv, argc, 3);
+        }
+        else
+        {
+            // printf("it is not a flag!\n");
+            total = ft_strjoin((const char**)argv, argc, 2);
+            flags = 4;
+        }
+    }
     else
     {
         // printf("it is not a flag!\n");
@@ -68,7 +99,7 @@ int main(int argc, char **argv)
     free(num);
     ft_printf("-----Before sorting------\n");
     show_list(heada);
-    printf("disorder after sorting %f\n", disorder(heada, list_size(heada)));
+    printf("disorder after sorting %f\n", compute_disorder(heada));
 
     // ft_printf("flag %d\n", flags);
     ft_printf("-----After sorting------\n");
@@ -79,7 +110,7 @@ int main(int argc, char **argv)
     // (void)ops;
     ft_printf("number of ops : %d\n", ops);
     ft_printf("size of stack a : %d\n", list_size(heada));
-    printf("disorder after sorting %f\n", disorder(heada, list_size(heada)));
+    printf("disorder after sorting %f\n", compute_disorder(heada));
 
     delete_list(heada);
     delete_list(headb);

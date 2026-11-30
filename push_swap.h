@@ -53,7 +53,8 @@ typedef enum s_mode
     simple,
     medium,
     complex,
-    noflag
+    noflag,
+    bench
 }   t_mode;
 
 t_list  *new_node(int data);

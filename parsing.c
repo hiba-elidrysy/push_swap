@@ -168,7 +168,7 @@ char	*ft_strjoin(const char **str, int count, int pos)
 
 int is_flag(char *str)
 {
-    char *flags[5];
+    char *flags[6];
     int i;
 
     flags[0] = "--adaptive";
@@ -176,8 +176,9 @@ int is_flag(char *str)
     flags[2] = "--medium";
     flags[3] = "--complex";
     flags[4] = "--noflag";
+    flags[5] = "--bench";
     i = 0;
-    while(i < 5)
+    while(i < 6)
     {
         if(!ft_strcmp(str, flags[i]))
             break ;
