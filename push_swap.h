@@ -97,6 +97,6 @@ int ft_sorting(t_list **heada, t_list **headb, t_mode flags);
 float compute_disorder(t_list *head);
 
 
-
+// float disorder(t_list *head, int size);
 
 #endif

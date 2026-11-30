@@ -68,18 +68,18 @@ int main(int argc, char **argv)
     free(num);
     ft_printf("-----Before sorting------\n");
     show_list(heada);
-    
+    printf("disorder after sorting %f\n", disorder(heada, list_size(heada)));
 
     // ft_printf("flag %d\n", flags);
     ft_printf("-----After sorting------\n");
     ops = ft_sorting(&heada, &headb, flags);
     show_list(heada);
-    // show_list(headb);
+    show_list(headb);
 
-
+    // (void)ops;
     ft_printf("number of ops : %d\n", ops);
     ft_printf("size of stack a : %d\n", list_size(heada));
-    printf("disorder after sorting %f\n", compute_disorder(heada));
+    printf("disorder after sorting %f\n", disorder(heada, list_size(heada)));
 
     delete_list(heada);
     delete_list(headb);
