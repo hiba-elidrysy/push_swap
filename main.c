@@ -7,6 +7,7 @@ void free_char_nums(char **str)
     i = 0;
     while(str[i])
         free(str[i++]);
+    free(str);
 }
 
 

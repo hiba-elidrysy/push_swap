@@ -1,34 +1,29 @@
 #include "push_swap.h"
 
-int count_char_numbers(const char *str)
+int	count_char_numbers(const char *str)
 {
-    int x;
-    int i;
-    int count;
+	int	i;
+	int	count;
 
-    x = 1;
-    i = 0;
-    count = 0;
-    while (x)
-    {
-        while(str[i] == ' ')
-            i++;
-        if(str[i] == '-' || str[i] == '+')
-            i++;
-        if(str[i] >= '0' && str[i] <= '9')
-        {
-            count++;
-            while (str[i] >= '0' && str[i] <= '9')
-                i++;
-            if(str[i] != ' ')
-                x = 0;
-        }
-        else
-            x = 0;
-    }
-    if (str[i] && str[i] != ' ')
-        return (0);
-    return (count);
+	i = 0;
+	count = 0;
+	while (str[i])
+	{
+		while (str[i] == ' ')
+			i++;
+		if (!str[i])
+			break ;
+		if (str[i] == '-' || str[i] == '+')
+			i++;
+		if (!(str[i] >= '0' && str[i] <= '9'))
+			return (0);
+		count++;
+		while (str[i] >= '0' && str[i] <= '9')
+			i++;
+		if (str[i] && str[i] != ' ')
+			return (0);
+	}
+	return (count);
 }
 
 char *put_char_number(const char *str, int *i)
@@ -67,6 +62,7 @@ void    num_free(char **num, int k)
     i = 0;
     while(i < k)
         free(num[i++]);
+    free(num);
 }
 
 int verify_dup(char **num, int k)
@@ -122,55 +118,52 @@ char    **ft_split(const char *str)
     return (nbr);
 }
 
-int is_valid(const char *str)
+int	is_valid(const char *str)
 {
-    if(ft_split(str))
-        return (1);
-    else
-        return (0);
+	char	**tab;
+	int		i;
+
+	tab = ft_split(str);
+	if (!tab)
+		return (0);
+	i = 0;
+	while (tab[i])
+		i++;
+	num_free(tab, i);
+	return (1);
 }
 
-char *ft_strjoin(const char **str, int count, int pos)
+char	*ft_strjoin(const char **str, int count, int pos)
 {
-    int i;
-    int j;
-    int k;
-    int tmp_len;
-    int len;
-    char *total;
+	int		i;
+	int		j;
+	int		k;
+	int		len;
+	char	*total;
 
-    i = pos;
-    len = 0;
-    while (i < count)
-    {
-        if (is_valid(str[i]))
-        {
-            tmp_len = ft_strlen(str[i]);
-            len += tmp_len;
-            i++;            
-        }
-        else
-            return(NULL);
-    }
-    total = malloc((2 * len) + 1);
-    if (!total)
-        return (NULL);
-    total[2 * len] = '\0';
-    i = pos;
-    k = 0;
-    while(i < count)
-    {
-        j = 0;
-        while(str[i][j])
-        {
-            total[k] = str[i][j];
-            k++;
-            j++;
-        }
-        total[k++] = ' ';
-        i++;
-    }
-    return (total);
+	i = pos;
+	len = 0;
+	while (i < count)
+	{
+		if (!is_valid(str[i]))
+			return (NULL);
+		len += ft_strlen(str[i++]) + 1;
+	}
+	total = malloc(len + 1);
+	if (!total)
+		return (NULL);
+	i = pos;
+	k = 0;
+	while (i < count)
+	{
+		j = 0;
+		while (str[i][j])
+			total[k++] = str[i][j++];
+		total[k++] = ' ';
+		i++;
+	}
+	total[k] = '\0';
+	return (total);
 }
 
 int is_flag(char *str)
