@@ -52,7 +52,8 @@ typedef enum s_mode
     adaptive,
     simple,
     medium,
-    complex
+    complex,
+    noflag
 }   t_mode;
 
 t_list  *new_node(int data);

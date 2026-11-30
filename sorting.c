@@ -5,7 +5,7 @@ int ft_adaptive(t_list **heada, t_list **headb)
     float disorder;
 
     disorder = compute_disorder(*heada);
-    printf("disorder %f\n", disorder);
+    // printf("disorder %f\n", disorder);
     if(disorder < 0.2)
         return (simple_sort(heada, headb));
     else if (disorder >= 0.2 && disorder < 0.5)
@@ -16,7 +16,7 @@ int ft_adaptive(t_list **heada, t_list **headb)
 
 int ft_sorting(t_list **heada, t_list **headb, t_mode flags)
 {
-    if (flags == adaptive)
+    if (flags == adaptive || flags == noflag)
         return (ft_adaptive(heada, headb));
     else if (flags == simple)
         return (simple_sort(heada, headb));

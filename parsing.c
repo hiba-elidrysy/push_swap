@@ -168,19 +168,20 @@ char	*ft_strjoin(const char **str, int count, int pos)
 
 int is_flag(char *str)
 {
-    char *flags[4];
+    char *flags[5];
     int i;
 
     flags[0] = "--adaptive";
     flags[1] = "--simple";
     flags[2] = "--medium";
     flags[3] = "--complex";
+    flags[4] = "--noflag";
     i = 0;
-    while(i < 4)
+    while(i < 5)
     {
         if(!ft_strcmp(str, flags[i]))
-            return (i);
+            break ;
         i++;
     }
-    return (-1);
+    return (i);
 }
