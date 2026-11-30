@@ -11,6 +11,9 @@ void free_char_nums(char **str)
 }
 
 void show_bench(t_list *heada, int *tab)
+{
+    
+}
 
 int main(int argc, char **argv)
 {
@@ -33,7 +36,7 @@ int main(int argc, char **argv)
     heada = NULL;
     headb = NULL;
     flags = is_flag(argv[1]);
-    // ft_printf("flags 1: %d\n", flags);
+    ft_printf("flags 1: %d\n", flags);
 
     if(flags == bench)
     {
@@ -60,7 +63,7 @@ int main(int argc, char **argv)
         {
             // printf("it is not a flag!\n");
             total = ft_strjoin((const char**)argv, argc, 2);
-            flags = 4;
+            flags = is_flag(argv[1]);
         }
     }
     else
@@ -70,7 +73,7 @@ int main(int argc, char **argv)
         flags = 4;
     }
 
-    // ft_printf("flags 2: %u\n", flags);
+    ft_printf("flags 2: %u\n", flags);
     if(!total)
         return (0);
     str = ft_split(total);
@@ -101,7 +104,7 @@ int main(int argc, char **argv)
     show_list(heada);
     printf("disorder after sorting %f\n", compute_disorder(heada));
 
-    // ft_printf("flag %d\n", flags);
+    ft_printf("flag %d\n", flags);
     ft_printf("-----After sorting------\n");
     ops = ft_sorting(&heada, &headb, flags);
     show_list(heada);
@@ -111,6 +114,7 @@ int main(int argc, char **argv)
     ft_printf("number of ops : %d\n", ops);
     ft_printf("size of stack a : %d\n", list_size(heada));
     printf("disorder after sorting %f\n", compute_disorder(heada));
+    printf("bench %d\n", is_bench);
 
     delete_list(heada);
     delete_list(headb);

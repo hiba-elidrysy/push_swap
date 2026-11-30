@@ -175,7 +175,7 @@ int is_flag(char *str)
     flags[1] = "--simple";
     flags[2] = "--medium";
     flags[3] = "--complex";
-    flags[4] = "--noflag";
+    flags[4] = "noflag";
     flags[5] = "--bench";
     i = 0;
     while(i < 6)
