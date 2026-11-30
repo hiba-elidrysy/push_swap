@@ -1,5 +1,15 @@
 #include "push_swap.h"
 
+void free_char_nums(char **str)
+{
+    int i;
+
+    i = 0;
+    while(str[i])
+        free(str[i++]);
+}
+
+
 int main(int argc, char **argv)
 {
     char **str = NULL;
@@ -23,27 +33,38 @@ int main(int argc, char **argv)
         total = ft_strjoin((const char**)argv, argc, 2);
     else
     {
-        printf("it is not a flag!\n");
+        // printf("it is not a flag!\n");
         total = ft_strjoin((const char**)argv, argc, 1);
         flags = 0;
     }
 
-    ft_printf("flags 2: %u\n", flags);
+    // ft_printf("flags 2: %u\n", flags);
     if(!total)
         return (0);
-    if (total)
-        str = ft_split(total);
+    str = ft_split(total);
     if (!str)
+    {
+        free(total);
         return (0);
+    }
     count = count_char_numbers(total);
+    free(total);
     num = malloc(count * sizeof(int));
+    if (!num)
+    {
+        free_char_nums(str);
+        return (0);
+    }
     i = 0;
     while(str[i])
     {
         num[i] = ft_atoi(str[i]);
         i++;
     }
+    free_char_nums(str);    
+
     heada = new_list(num, count);
+    free(num);
     ft_printf("-----Before sorting------\n");
     show_list(heada);
     

@@ -1,12 +1,12 @@
 #include "push_swap.h"
 
 // swaping
-int sa(t_list **heada, t_list **headb)
+int sa(t_list **heada)
 {
     return (ft_swap(heada, 'a'));
 }
 
-int sb(t_list **heada, t_list **headb)
+int sb(t_list **headb)
 {
     return (ft_swap(headb, 'b'));
 }
@@ -35,12 +35,12 @@ int pp(t_list **heada, t_list **headb)
 }
 
 // rotating
-int ra(t_list **heada, t_list **headb)
+int ra(t_list **heada)
 {
     return (ft_rotate(heada, 'a'));
 }
 
-int rb(t_list **heada, t_list **headb)
+int rb(t_list **headb)
 {
     return (ft_rotate(headb, 'b'));
 }
@@ -52,12 +52,12 @@ int rr(t_list **heada, t_list **headb)
 }
 
 // reversed rotating
-int rra(t_list **heada, t_list **headb)
+int rra(t_list **heada)
 {
     return (ft_reverse_rotate(heada, 'a'));
 }
 
-int rrb(t_list **heada, t_list **headb)
+int rrb(t_list **headb)
 {
     return (ft_reverse_rotate(headb, 'b'));
 }

@@ -19,30 +19,30 @@ typedef struct s_list
 
 
 // operations
-int sa(t_list **heada, t_list **headb);
-int sb(t_list **heada, t_list **headb);
+int sa(t_list **heada);
+int sb(t_list **headb);
 int ss(t_list **heada, t_list **headb);
 int pa(t_list **heada, t_list **headb);
 int pb(t_list **heada, t_list **headb);
 int pp(t_list **heada, t_list **headb);
-int ra(t_list **heada, t_list **headb);
-int rb(t_list **heada, t_list **headb);
+int ra(t_list **heada);
+int rb(t_list **headb);
 int rr(t_list **heada, t_list **headb);
-int rra(t_list **heada, t_list **headb);
-int rrb(t_list **heada, t_list **headb);
+int rra(t_list **heada);
+int rrb(t_list **headb);
 int rrr(t_list **heada, t_list **headb);
 
-#define SA sa(heada, headb);
-#define SB sb(heada, headb);
+#define SA sa(heada);
+#define SB sb(eadb);
 #define SS ss(heada, headb);
 #define PA pa(heada, headb);
 #define PB pb(heada, headb);
 #define PP pp(heada, headb);
-#define RA ra(heada, headb);
-#define RB rb(heada, headb);
+#define RA ra(heada);
+#define RB rb(headb);
 #define RR rr(heada, headb);
-#define RRA rra(heada, headb);
-#define RRB rrb(heada, headb);
+#define RRA rra(heada);
+#define RRB rrb(headb);
 #define RRR rrr(heada, headb);
 
 
@@ -81,11 +81,11 @@ int insertion_sort(t_list **heada, t_list **headb);
 int selection_sort(t_list **heada, t_list **headb);
 int bubble_sort(t_list **heada, t_list **headb);
 
+int simple_sort(t_list **heada, t_list **headb);
 int medium_sort(t_list **heada, t_list **headb);
 
 
-int	find_max(t_list *head);
-int	rotate_to(t_list **headb, t_list **heada, int pos);
+int	rotate_to(t_list **headb, int pos);
 
 
 

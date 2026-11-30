@@ -16,7 +16,6 @@ void ft_putchar(const char *str)
         write(1, str++, 1);
 }
 
-
 int ft_atoi(const char *str)
 {
     long nbr;

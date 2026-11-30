@@ -1,6 +1,7 @@
 #include "push_swap.h"
 
-int	find_max(t_list *head)
+// insertion sort
+static int	find_max(t_list *head)
 {
 	int	i;
 	int	pos;
@@ -51,7 +52,7 @@ static int	fit_index(t_list *head, int x)
 	return (i);
 }
 
-int	rotate_to(t_list **headb, t_list **heada, int pos)
+int	rotate_to(t_list **headb, int pos)
 {
 	int	ops;
 	int	size;
@@ -78,7 +79,7 @@ int	rotate_to(t_list **headb, t_list **heada, int pos)
 	return (ops);
 }
 
-int	insertion_sort(t_list **heada, t_list **headb)
+int	simple_sort(t_list **heada, t_list **headb)
 {
 	int	ops;
 
@@ -87,11 +88,11 @@ int	insertion_sort(t_list **heada, t_list **headb)
 		ops += ft_push(headb, heada, 'b');
 	while (*heada)
 	{
-		ops += rotate_to(headb, heada, fit_index(*headb, (*heada)->data));
+		ops += rotate_to(headb, fit_index(*headb, (*heada)->data));
 		ops += PB;
 	}
 	if (*headb)
-		ops += rotate_to(headb, heada, find_max(*headb));
+		ops += rotate_to(headb, find_max(*headb));
 	while (*headb)
 		ops += PA;
 	return (ops);

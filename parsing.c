@@ -60,7 +60,6 @@ char *put_char_number(const char *str, int *i)
     return (nbr);
 }
 
-
 void    num_free(char **num, int k)
 {
     int i;
@@ -70,11 +69,9 @@ void    num_free(char **num, int k)
         free(num[i++]);
 }
 
-
 int verify_dup(char **num, int k)
 {
     int i;
-    int x;
 
     i = 0;
     while (i < k)
@@ -175,8 +172,6 @@ char *ft_strjoin(const char **str, int count, int pos)
     }
     return (total);
 }
-
-
 
 int is_flag(char *str)
 {

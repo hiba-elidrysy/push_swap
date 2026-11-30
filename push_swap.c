@@ -17,7 +17,6 @@ int    ft_swap(t_list  **head, int c)
     return (1);
 }
 
-
 int    ft_push(t_list **h1, t_list **h2, int c)
 {
     t_list  *tmp;

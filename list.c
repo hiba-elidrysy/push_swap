@@ -8,10 +8,10 @@ t_list  *new_node(int data)
     if (!new)
         return (NULL);
     new->data = data;
+    new->rank = 0;
     new->next = NULL;
     return (new);
 }
-
 
 void    add_front(t_list **head, t_list *new)
 {
