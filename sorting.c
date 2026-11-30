@@ -1,27 +1,27 @@
 #include "push_swap.h"
 
-int* ft_adaptive(t_list **heada, t_list **headb)
+void ft_adaptive(t_list **heada, t_list **headb, int *ops)
 {
     float disorder;
 
     disorder = compute_disorder(*heada);
     // printf("disorder %f\n", disorder);
     if(disorder < 0.2)
-        return (simple_sort(heada, headb));
+        simple_sort(heada, headb, ops);
     else if (disorder >= 0.2 && disorder < 0.5)
-        return (medium_sort(heada, headb));
+        medium_sort(heada, headb, ops);
     else
-        return (medium_sort(heada, headb));
+        medium_sort(heada, headb, ops);
 }
 
-int* ft_sorting(t_list **heada, t_list **headb, t_mode flags)
+void ft_sorting(t_list **heada, t_list **headb, t_mode flags, int *ops)
 {
     if (flags == adaptive || flags == noflag)
-        return (ft_adaptive(heada, headb));
+        ft_adaptive(heada, headb, ops);
     else if (flags == simple)
-        return (simple_sort(heada, headb));
+        simple_sort(heada, headb, ops);
     else if (flags == medium)
-        return (medium_sort(heada, headb));
+        medium_sort(heada, headb, ops);
     else
-        return (medium_sort(heada, headb));
+        medium_sort(heada, headb, ops);
 }

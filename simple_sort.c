@@ -52,19 +52,17 @@ static int	fit_index(t_list *head, int x)
 	return (i);
 }
 
-int	rotate_to(t_list **headb, int pos)
+void	rotate_to(t_list **headb, int pos, int *ops)
 {
-	int	ops;
 	int	size;
 
-	ops = 0;
 	size = list_size(*headb);
 	if (pos > size / 2)
 	{
 		pos = size - pos;
 		while (pos > 0)
         {
-			ops += RRB;
+			ops[RRB] += rrb(headb);
             pos--;
         }
 	}
@@ -72,30 +70,32 @@ int	rotate_to(t_list **headb, int pos)
 	{
 		while (pos > 0)
         {
-			ops += RB;
+			ops[RB] += rb(headb);
             pos--;
         }
 	}
-	return (ops);
 }
 
-int*	simple_sort(t_list **heada, t_list **headb)
+void set_zero(int *ops)
 {
-	int	*ops;
+	int i;
 
-	ops = malloc(sizeof(int) * 13);
-	if (!ops)
-		return (NULL);
+	i = 0;
+	while (i < 13)
+		ops[i++] = 0;
+}
+
+void	simple_sort(t_list **heada, t_list **headb, int *ops)
+{
 	if (*heada)
-		ops += ft_push(headb, heada, 'b');
+		ops[PB] += pb(heada, headb);
 	while (*heada)
 	{
-		ops += rotate_to(headb, fit_index(*headb, (*heada)->data));
-		ops += PB;
+		rotate_to(headb, fit_index(*headb, (*heada)->data), ops);
+		ops[PB] += pb(heada, headb);
 	}
 	if (*headb)
-		ops += rotate_to(headb, find_max(*headb));
+		rotate_to(headb, find_max(*headb), ops);
 	while (*headb)
-		ops += PA;
-	return (ops);
+		ops[PA] += pa(heada, headb);
 }

@@ -53,14 +53,12 @@ int count_chunk_size(int size, int num_chunks)
     return ((size / num_chunks) + 1);
 }
 
-int put_chunks(t_list **heada, t_list **headb, int *num_chunks, int *chunk_size)
+void put_chunks(t_list **heada, t_list **headb, int *num_chunks, int *chunk_size, int *ops)
 {
-    int ops;
     int chunk;
     int min;
     int tmp_size;
 
-    ops = 0;
     chunk = 1;
     min = 0;
     while(chunk++ <= *num_chunks)
@@ -70,15 +68,14 @@ int put_chunks(t_list **heada, t_list **headb, int *num_chunks, int *chunk_size)
         {
             if(in_range((*heada)->rank, min, min + *chunk_size - 1))
             {
-                ops += PB;
+                ops[PB] += pb(heada, headb);
                 tmp_size--;
             }
             else
-                ops += RA;
+                ops[RA] += ra(heada);
         }
         min += *chunk_size;
     }
-    return (ops);
 }
 
 int	find_pos(t_list *head, int rank)
@@ -94,26 +91,25 @@ int	find_pos(t_list *head, int rank)
 	return (pos);
 }
 
-int medium_sort(t_list **heada, t_list **headb)
+void medium_sort(t_list **heada, t_list **headb, int *ops)
 {
     int num_chunks;
     int size;
     int chunk_size;
-    int ops;
     int rank;
+
     // phase 1 : add to each element of the list its rank to make the chunking easier and then puting the chunks in stack b
     size = list_size(*heada);
     num_chunks = count_chunks(size);
     chunk_size = count_chunk_size(size, num_chunks);
     rank_it(*heada);
-    ops = put_chunks(heada, headb, &num_chunks, &chunk_size);
+    put_chunks(heada, headb, &num_chunks, &chunk_size, ops);
     // phase 2: finding the max in each chunk then put it in stack a, we repeat this until the chunk in empty then we move to the next one utill the stack b is empty
     rank = size;
     while (*headb)
     {
-        ops += rotate_to(headb, find_pos(*headb, rank - 1));
-        ops += PA;
+        rotate_to(headb, find_pos(*headb, rank - 1), ops);
+        ops[PA] += pa(heada, headb);
         rank--;
     }
-    return (ops);
 }

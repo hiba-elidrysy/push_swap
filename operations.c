@@ -13,7 +13,7 @@ int sb(t_list **headb)
 
 int ss(t_list **heada, t_list **headb)
 {
-    ft_printf("ss\n");
+    ft_printf("ss\n", 1);
     return (ft_swap(heada, 0) && ft_swap(headb, 0));
 }
 
@@ -26,12 +26,6 @@ int pa(t_list **heada, t_list **headb)
 int pb(t_list **heada, t_list **headb)
 {
     return (ft_push(headb, heada, 'b'));
-}
-
-int pp(t_list **heada, t_list **headb)
-{
-    ft_printf("pp\n");
-    return (ft_push(heada, headb, 0) && ft_push(headb, heada, 0));
 }
 
 // rotating
@@ -47,7 +41,7 @@ int rb(t_list **headb)
 
 int rr(t_list **heada, t_list **headb)
 {
-    ft_printf("rr\n");
+    ft_printf("rr\n", 1);
     return (ft_rotate(heada, 0) && ft_rotate(headb, 0));
 }
 
@@ -64,6 +58,6 @@ int rrb(t_list **headb)
 
 int rrr(t_list **heada, t_list **headb)
 {
-    ft_printf("rrr\n");
+    ft_printf("rrr\n", 1);
     return (ft_reverse_rotate(heada, 0) && ft_reverse_rotate(headb, 0));
 }

@@ -11,9 +11,9 @@ int    ft_swap(t_list  **head, int c)
     tmp->next = *head;
     *head = tmp;
     if (c == 'a')
-        ft_printf("sa\n");
+        ft_printf("sa\n", 1);
     else if (c == 'b')
-        ft_printf("sb\n");
+        ft_printf("sb\n", 1);
     return (1);
 }
 
@@ -28,9 +28,9 @@ int    ft_push(t_list **h1, t_list **h2, int c)
     tmp->next = NULL;
     add_front(h1, tmp);
     if (c == 'a')
-        ft_printf("pa\n");
+        ft_printf("pa\n", 1);
     else if (c == 'b')
-        ft_printf("pb\n");
+        ft_printf("pb\n", 1);
     return (1);
 }
 
@@ -49,9 +49,9 @@ int    ft_rotate(t_list **head, int c)
     last->next = *head;
     *head = next;
     if (c == 'a')
-        ft_printf("ra\n");
+        ft_printf("ra\n", 1);
     else if (c == 'b')
-        ft_printf("rb\n");
+        ft_printf("rb\n", 1);
     return (1);
 }
 
@@ -72,9 +72,9 @@ int    ft_reverse_rotate(t_list **head, int c)
     last->next = *head;
     *head = last;
     if (c == 'a')
-        ft_printf("rra\n");
+        ft_printf("rra\n", 1);
     else if (c == 'b')
-        ft_printf("rrb\n");
+        ft_printf("rrb\n", 1);
     return (1);
 }
 

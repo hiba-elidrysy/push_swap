@@ -26,7 +26,6 @@ int sb(t_list **headb);
 int ss(t_list **heada, t_list **headb);
 int pa(t_list **heada, t_list **headb);
 int pb(t_list **heada, t_list **headb);
-int pp(t_list **heada, t_list **headb);
 int ra(t_list **heada);
 int rb(t_list **headb);
 int rr(t_list **heada, t_list **headb);
@@ -34,19 +33,17 @@ int rra(t_list **heada);
 int rrb(t_list **headb);
 int rrr(t_list **heada, t_list **headb);
 
-#define SA sa(heada);
-#define SB sb(eadb);
-#define SS ss(heada, headb);
-#define PA pa(heada, headb);
-#define PB pb(heada, headb);
-#define PP pp(heada, headb);
-#define RA ra(heada);
-#define RB rb(headb);
-#define RR rr(heada, headb);
-#define RRA rra(heada);
-#define RRB rrb(headb);
-#define RRR rrr(heada, headb);
-
+// #define SA sa(heada);
+// #define SB sb(headb);
+// #define SS ss(heada, headb);
+// #define PA pa(heada, headb);
+// #define PB pb(heada, headb);
+// #define RA ra(heada);
+// #define RB rb(headb);
+// #define RR rr(heada, headb);
+// #define RRA rra(heada);
+// #define RRB rrb(headb);
+// #define RRR rrr(heada, headb);
 
 
 typedef enum s_mode
@@ -61,19 +58,18 @@ typedef enum s_mode
 
 typedef enum s_ops
 {
-    sa,
-    sb,
-    ss,
-    pa,
-    pb,
-    pp,
-    ra,
-    rb,
-    rr,
-    rra,
-    rrb,
-    rrr,
-    all
+    SA,
+    SB,
+    SS,
+    PA,
+    PB,
+    RA,
+    RB,
+    RR,
+    RRA,
+    RRB,
+    RRR,
+    ALL
 }   t_ops;
 
 t_list  *new_node(int data);
@@ -102,22 +98,24 @@ int insertion_sort(t_list **heada, t_list **headb);
 int selection_sort(t_list **heada, t_list **headb);
 int bubble_sort(t_list **heada, t_list **headb);
 
-int simple_sort(t_list **heada, t_list **headb);
-int medium_sort(t_list **heada, t_list **headb);
+void simple_sort(t_list **heada, t_list **headb, int *ops);
+void medium_sort(t_list **heada, t_list **headb, int *ops);
 
 
-int	rotate_to(t_list **headb, int pos);
+void	rotate_to(t_list **headb, int pos, int *ops);
 
 
 
 
 int is_flag(char *str);
-int ft_adaptive(t_list **heada, t_list **headb);
-int ft_sorting(t_list **heada, t_list **headb, t_mode flags);
+void ft_adaptive(t_list **heada, t_list **headb, int *ops);
+void ft_sorting(t_list **heada, t_list **headb, t_mode flags, int *ops);
 float compute_disorder(t_list *head);
 
 
 char	*ft_itoa(int n);
+
+void set_zero(int *ops);
 
 // float disorder(t_list *head, int size);
 

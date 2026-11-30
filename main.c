@@ -39,40 +39,38 @@ void    ft_putnum_float(float nbr)
             buff[i++] = *str++;
         // printf("buff : %s\n", buff);
     }
-    ft_putchar_err(buff);
-    ft_putchar_err("%\n");
+    ft_printf("%s%%\n", 2, buff);
 }
 
-void show_bench(float disorder, t_mode flag, int *tab)
+void show_bench(float disorder, t_mode flag, int *ops)
 {
-    char *str;
-
-    str = "[bench] disorder:  ";
-    ft_putchar_err(str);
+    ft_printf("[bench] disorder:  ", 2);
     if (disorder == 0)
-        ft_putchar_err("00.00%\n");
+        ft_printf("00.00%%\n", 2);
     else if (disorder == 1)
-        ft_putchar_err("100.00%\n");
+        ft_printf("100.00%%\n", 2);
     else
         ft_putnum_float(disorder);
-    str = "[bench] strategy:  ";
-    ft_putchar_err(str);
+    ft_printf("[bench] strategy:  ", 2);
     if (flag == noflag || flag == adaptive)
     {
-        ft_putchar_err("Adaptive / ");
+        ft_printf("Adaptive / ", 2);
         if(disorder < 0.2)
-            ft_putchar_err("O(n²)\n");
+            ft_printf("O(n²)\n", 2);
         else if (disorder >= 0.2 && disorder < 0.5)
-            ft_putchar_err("O(n√n)\n");
+            ft_printf("O(n√n)\n", 2);
         else
-            ft_putchar_err("O(n log n)\n");
+            ft_printf("O(n log n)\n", 2);
     }
     else if(flag == simple)
-        ft_putchar_err("Simple / O(n²)\n");
+        ft_printf("Simple / O(n²)\n", 2);
     else if (flag == medium)
-        ft_putchar_err("Medium / O(n√n)\n");
+        ft_printf("Medium / O(n√n)\n", 2);
     else
-        ft_putchar_err("Complex / O(n log n)\n");
+        ft_printf("Complex / O(n log n)\n", 2);
+    ft_printf("[bench] total_ops:  %d\n", 2, ops[ALL]);
+    ft_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n", 2, ops[SA], ops[SB], ops[SS], ops[PA], ops[PB]);
+    ft_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n", 2, ops[RA], ops[RB], ops[RR], ops[RRA], ops[RRB], ops[RRR]);
 
 }
 
@@ -93,12 +91,22 @@ int main(int argc, char **argv)
     is_bench = 0;
     
     if (argc < 2)
+    {
         return (0);
+    }
+
+	ops = malloc(sizeof(int) * 12);
+	if (!ops)
+		return (0);
+	set_zero(ops);
+
+
+
 
     heada = NULL;
     headb = NULL;
     flags = is_flag(argv[1]);
-    ft_printf("flags 1: %d\n", flags);
+    // ft_printf("flags 1: %d\n", flags);
 
     if(flags == bench)
     {
@@ -162,7 +170,7 @@ int main(int argc, char **argv)
 
     heada = new_list(num, count);
     free(num);
-    ft_printf("-----Before sorting------\n");
+    ft_printf("-----Before sorting------\n", 1);
     show_list(heada);
     disorder = compute_disorder(heada);
     printf("disorder after sorting %f\n", disorder);
@@ -171,18 +179,23 @@ int main(int argc, char **argv)
         return (0);
 
     ft_printf("flag %d\n", flags);
-    ft_printf("-----After sorting------\n");
-    ops = ft_sorting(&heada, &headb, flags);
+    ft_printf("-----After sorting------\n", 1);
+    ft_sorting(&heada, &headb, flags, ops);
     show_list(heada);
     show_list(headb);
-
+    
+    i = 0;
+    while (i < 11)
+        ops[11] += ops[i++];
     // (void)ops;
-    ft_printf("number of ops : %d\n", ops[0]);
-    ft_printf("size of stack a : %d\n", list_size(heada));
+    ft_printf("number of ops : %d\n", 1,ops[ALL]);
+    ft_printf("size of stack a : %d\n", 1,list_size(heada));
     printf("disorder after sorting %f\n", compute_disorder(heada));
     printf("bench %d\n", is_bench);
-    if (bench)
-        show_bench(disorder, flags, num);
+
+
+    if (is_bench)
+        show_bench(disorder, flags, ops);
 
     delete_list(heada);
     delete_list(headb);
