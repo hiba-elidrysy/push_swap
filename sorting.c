@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int ft_adaptive(t_list **heada, t_list **headb)
+int* ft_adaptive(t_list **heada, t_list **headb)
 {
     float disorder;
 
@@ -14,7 +14,7 @@ int ft_adaptive(t_list **heada, t_list **headb)
         return (medium_sort(heada, headb));
 }
 
-int ft_sorting(t_list **heada, t_list **headb, t_mode flags)
+int* ft_sorting(t_list **heada, t_list **headb, t_mode flags)
 {
     if (flags == adaptive || flags == noflag)
         return (ft_adaptive(heada, headb));

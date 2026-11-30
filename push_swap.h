@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <stddef.h>
+#include <limits.h>
 
 #include "printfmine/ft_printf.h"
 
@@ -57,6 +59,23 @@ typedef enum s_mode
     bench
 }   t_mode;
 
+typedef enum s_ops
+{
+    sa,
+    sb,
+    ss,
+    pa,
+    pb,
+    pp,
+    ra,
+    rb,
+    rr,
+    rra,
+    rrb,
+    rrr,
+    all
+}   t_ops;
+
 t_list  *new_node(int data);
 t_list  *new_list(int *tab, int size);
 void    add_front(t_list **head, t_list *new);
@@ -97,6 +116,8 @@ int ft_adaptive(t_list **heada, t_list **headb);
 int ft_sorting(t_list **heada, t_list **headb, t_mode flags);
 float compute_disorder(t_list *head);
 
+
+char	*ft_itoa(int n);
 
 // float disorder(t_list *head, int size);
 

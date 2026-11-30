@@ -79,11 +79,13 @@ int	rotate_to(t_list **headb, int pos)
 	return (ops);
 }
 
-int	simple_sort(t_list **heada, t_list **headb)
+int*	simple_sort(t_list **heada, t_list **headb)
 {
-	int	ops;
+	int	*ops;
 
-	ops = 0;
+	ops = malloc(sizeof(int) * 13);
+	if (!ops)
+		return (NULL);
 	if (*heada)
 		ops += ft_push(headb, heada, 'b');
 	while (*heada)
