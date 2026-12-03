@@ -143,7 +143,7 @@ int main(int argc, char **argv)
         flags = 4;
     }
 
-    ft_printf("flags 2: %u\n", flags);
+    // ft_printf("flags 2: %u\n", flags);
     if(!total)
         return (0);
     str = ft_split(total);
@@ -170,28 +170,28 @@ int main(int argc, char **argv)
 
     heada = new_list(num, count);
     free(num);
-    ft_printf("-----Before sorting------\n", 1);
-    show_list(heada);
+    // ft_printf("-----Before sorting------\n", 1);
+    // show_list(heada);
     disorder = compute_disorder(heada);
-    printf("disorder after sorting %f\n", disorder);
+    // printf("disorder after sorting %f\n", disorder);
 
     if (compute_disorder(heada) == 0)
         return (0);
 
-    ft_printf("flag %d\n", flags);
-    ft_printf("-----After sorting------\n", 1);
+    // ft_printf("flag %d\n", flags);
+    // ft_printf("-----After sorting------\n", 1);
     ft_sorting(&heada, &headb, flags, ops);
-    show_list(heada);
-    show_list(headb);
+    // show_list(heada);
+    // show_list(headb);
     
     i = 0;
     while (i < 11)
         ops[11] += ops[i++];
     // (void)ops;
-    ft_printf("number of ops : %d\n", 1,ops[ALL]);
-    ft_printf("size of stack a : %d\n", 1,list_size(heada));
-    printf("disorder after sorting %f\n", compute_disorder(heada));
-    printf("bench %d\n", is_bench);
+    // ft_printf("number of ops : %d\n", 1,ops[ALL]);
+    // ft_printf("size of stack a : %d\n", 1,list_size(heada));
+    // printf("disorder after sorting %f\n", compute_disorder(heada));
+    // printf("bench %d\n", is_bench);
 
 
     if (is_bench)

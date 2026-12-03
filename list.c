@@ -9,6 +9,7 @@ t_list  *new_node(int data)
         return (NULL);
     new->data = data;
     new->rank = 0;
+    new->digit = 0;
     new->next = NULL;
     return (new);
 }

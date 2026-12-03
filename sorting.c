@@ -11,7 +11,7 @@ void ft_adaptive(t_list **heada, t_list **headb, int *ops)
     else if (disorder >= 0.2 && disorder < 0.5)
         medium_sort(heada, headb, ops);
     else
-        medium_sort(heada, headb, ops);
+        complex_sort(heada, headb, ops);
 }
 
 void ft_sorting(t_list **heada, t_list **headb, t_mode flags, int *ops)
@@ -23,5 +23,5 @@ void ft_sorting(t_list **heada, t_list **headb, t_mode flags, int *ops)
     else if (flags == medium)
         medium_sort(heada, headb, ops);
     else
-        medium_sort(heada, headb, ops);
+        complex_sort(heada, headb, ops);
 }
