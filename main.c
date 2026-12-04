@@ -138,6 +138,7 @@ int main(int argc, char **argv)
     heada = NULL;
     headb = NULL;
     flags = is_flag(argv[1]);
+    // printf("flag : %d\n", flags);
     if(flags == bench)
     {
         is_bench = 1;
@@ -169,10 +170,8 @@ int main(int argc, char **argv)
             total = ft_strjoin((const char**)argv, argc, 3);
         }
         else
-        {
             total = ft_strjoin((const char**)argv, argc, 2);
-            flags = is_flag(argv[1]);
-        }
+        flags = is_flag(argv[1]);
     }
     else
     {
@@ -232,6 +231,7 @@ int main(int argc, char **argv)
         free(ops);
         return (0);
     }
+    // printf("flag : %d\n", flags);
     ft_sorting(&heada, &headb, flags, ops);
     i = 0;
     while (i < 11)
