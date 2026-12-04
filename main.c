@@ -101,8 +101,6 @@ int main(int argc, char **argv)
 	set_zero(ops);
 
 
-
-
     heada = NULL;
     headb = NULL;
     flags = is_flag(argv[1]);
@@ -176,7 +174,12 @@ int main(int argc, char **argv)
     // printf("disorder after sorting %f\n", disorder);
 
     if (compute_disorder(heada) == 0)
+    {
+        delete_list(heada);
+        delete_list(headb);
+        free(ops);
         return (0);
+    }
 
     // ft_printf("flag %d\n", flags);
     // ft_printf("-----After sorting------\n", 1);
@@ -197,7 +200,7 @@ int main(int argc, char **argv)
     if (is_bench)
         show_bench(disorder, flags, ops);
 
-    show_list(heada);
+    // show_list(heada);
     delete_list(heada);
     delete_list(headb);
     free(ops);
