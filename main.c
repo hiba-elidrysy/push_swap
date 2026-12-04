@@ -197,8 +197,10 @@ int main(int argc, char **argv)
     if (is_bench)
         show_bench(disorder, flags, ops);
 
+    show_list(heada);
     delete_list(heada);
     delete_list(headb);
+    free(ops);
     return (0);
 }
 
