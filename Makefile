@@ -6,8 +6,8 @@ RM = rm -f
 
 CFLAGS = -Wall -Werror -Wextra
 
-SRC = main.c parsing.c operations.c simple_sort.c medium_sort.c complex_sort.c sorting.c helpers.c disorder.c list.c push_swap.c ft_itoa.c \
-		printfmine/ft_printf.c printfmine/ft_printf_supp.c
+SRC = main.c parsing.c operations.c sorting/simple_sort.c sorting/medium_sort.c sorting/complex_sort.c sorting.c supp/helpers.c disorder.c list.c push_swap.c supp/ft_itoa.c \
+		ft_printf/ft_printf.c ft_printf/ft_printf_supp.c
 
 HEADER = push_swap.h
 
@@ -29,5 +29,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY:
-	all clean fclean re
+.PHONY: all clean fclean re

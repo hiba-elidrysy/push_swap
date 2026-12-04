@@ -5,7 +5,6 @@ void ft_adaptive(t_list **heada, t_list **headb, int *ops)
     float disorder;
 
     disorder = compute_disorder(*heada);
-    // printf("disorder %f\n", disorder);
     if(disorder < 0.2)
         simple_sort(heada, headb, ops);
     else if (disorder >= 0.2 && disorder < 0.5)

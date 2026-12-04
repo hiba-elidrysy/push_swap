@@ -84,7 +84,6 @@ t_list  *new_list(int *tab, int size)
         add_back(&head, node);
         i++;
     }
-    // show_list(head);
     return (head);
 }
 
@@ -103,13 +102,11 @@ int list_size(t_list *head)
 
 void    show_list(t_list *head)
 {
-    printf("top : ");
-    // ft_putchar("top : ");
+    ft_printf("top : ", 1);
     while(head)
     {
-        printf("| %d | -> ", head->data);
+        ft_printf("| %d | -> ", 1, head->data);
         head = head->next;
     }
-    printf("NULL : bottom\n");
-    // ft_putchar("NULL : bottom\n");
+    ft_printf("NULL : bottom\n", 1);
 }

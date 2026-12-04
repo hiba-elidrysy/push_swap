@@ -6,11 +6,11 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 15:17:18 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/11/30 17:42:28 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:48:16 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static void	itoa_conv(int sign, long int n, int size, char *num)
 {

@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
 // insertion sort
 static int	find_max(t_list *head)
@@ -81,7 +81,7 @@ void set_zero(int *ops)
 	int i;
 
 	i = 0;
-	while (i < 13)
+	while (i < 12)
 		ops[i++] = 0;
 }
 

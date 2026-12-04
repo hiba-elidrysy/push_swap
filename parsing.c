@@ -79,6 +79,26 @@ int verify_dup(char **num, int k)
     return (0);
 }
 
+int verify_dup_int(int *tab, int size)
+{
+    int i;
+    int j;
+
+    i = 0;
+    while(i < size)
+    {
+        j = i + 1;
+        while(j < size)
+        {
+            if(tab[i] == tab[j])
+                return (1);
+            j++;
+        }
+        i++;
+    }   
+    return (0);
+}
+
 char    **ft_split(const char *str)
 {
     int i;
@@ -89,7 +109,7 @@ char    **ft_split(const char *str)
     count = count_char_numbers(str);
     if (count == 0)
     {
-        ft_putchar("Error\n");
+        ft_printf("Error\n", 2);
         return (NULL);
     }
     nbr = (char **)malloc(sizeof(char *) * (count + 1));
@@ -108,7 +128,7 @@ char    **ft_split(const char *str)
         }
         if(j > 0 && verify_dup(nbr, j))
         {
-            ft_putchar("Error\n");
+            ft_printf("Error\n", 2);
             num_free(nbr, j + 1);
             return (NULL);
         }

@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int ft_strlen(const char *str)
 {
@@ -16,10 +16,11 @@ void ft_putchar(const char *str)
         write(1, str++, 1);
 }
 
-int ft_atoi(const char *str)
+bool ft_atoi(const char *str, int *value)
 {
     long nbr;
     int sign;
+
 
     nbr = 0;
     sign = 1;
@@ -36,7 +37,11 @@ int ft_atoi(const char *str)
         nbr = nbr * 10 + (*str - '0');
         str++;
     }
-    return ((int)(nbr * sign));
+    nbr = nbr * sign;
+    if(nbr > INT_MAX || nbr < INT_MIN)
+        return(false);
+    *value = (int)nbr;
+    return (true);
 }
 
 int ft_strcmp(const char *s1, const char *s2)

@@ -7,8 +7,9 @@
 #include <unistd.h>
 #include <stddef.h>
 #include <limits.h>
+#include <stdbool.h>
 
-#include "printfmine/ft_printf.h"
+#include "ft_printf/ft_printf.h"
 
 typedef struct s_list t_list;
 
@@ -88,7 +89,7 @@ int ft_strlen(const char *str);
 char *ft_strjoin(const char **str, int count, int pos);
 char    **ft_split(const char *str);
 void ft_putchar(const char *str);
-int ft_atoi(const char *str);
+bool ft_atoi(const char *str, int *value);
 char    **ft_split(const char *str);
 void    show_list(t_list *head);
 int count_char_numbers(const char *str);
@@ -120,6 +121,8 @@ int count_smaller(t_list *head, int data);
 
 void    complex_sort(t_list **heada, t_list **headb, int *ops);
 
-// float disorder(t_list *head, int size);
+int verify_dup_int(int *tab, int size);
+
+
 
 #endif
