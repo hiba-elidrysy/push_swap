@@ -53,9 +53,9 @@ int	ft_print_pointer(va_list args, int std)
 		write(std, "(nil)", 5);
 		return (5);
 	}
-	write(1, "0x", 2);
+	write(std, "0x", 2);
 	count = 2;
-	count += ft_putnbr_base(p, "0123456789abcdef", 1, 0, std);
+	count += ft_putnbr_base(p, "0123456789abcdef", 2, std);
 	return (count);
 }
 
@@ -67,14 +67,14 @@ int	ft_print_number(va_list args, char format, int std)
 	if (format == 'd' || format == 'i')
 	{
 		d = va_arg(args, int);
-		return (ft_putnbr_base(&d, "0123456789", 0, 0, std));
+		return (ft_putnbr_base(&d, "0123456789", 0, std));
 	}
 	u_d = va_arg(args, unsigned int);
 	if (format == 'u')
-		return (ft_putnbr_base(&u_d, "0123456789", 0, 1, std));
+		return (ft_putnbr_base(&u_d, "0123456789", 1, std));
 	if (format == 'x')
-		return (ft_putnbr_base(&u_d, "0123456789abcdef", 0, 1, std));
-	return (ft_putnbr_base(&u_d, "0123456789ABCDEF", 0, 1, std));
+		return (ft_putnbr_base(&u_d, "0123456789abcdef", 1, std));
+	return (ft_putnbr_base(&u_d, "0123456789ABCDEF", 1, std));
 }
 
 int	ft_handle_format(va_list args, char format, int std)
@@ -90,7 +90,4 @@ int	ft_handle_format(va_list args, char format, int std)
 		return (ft_print_number(args, format, std));
 	else
 		return (-1);
-	write(std, "%", 1);
-	write(std, &format, 1);
-	return (2);
 }

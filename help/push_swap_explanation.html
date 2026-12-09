@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>push_swap - Project Explanation</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1a1a1a; margin: 0; padding: 0; }
+  .page { padding: 28px 36px; }
+  h1 { color: #0b3d62; font-size: 24pt; margin: 0 0 8px 0; border-bottom: 3px solid #0b3d62; padding-bottom: 8px; }
+  h2 { color: #0b3d62; font-size: 14pt; margin: 22px 0 8px 0; border-bottom: 1px solid #cfd8dc; padding-bottom: 4px; }
+  h3 { color: #1e5f8a; font-size: 11.5pt; margin: 14px 0 4px 0; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 8px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  .meta { color: #555; margin-bottom: 18px; font-size: 10pt; }
+  .box { background: #f5f8fa; border: 1px solid #d7e3ea; border-left: 4px solid #1e5f8a; padding: 10px 12px; margin: 10px 0; }
+  .ok { background: #f3faf3; border: 1px solid #cfe6cf; border-left: 4px solid #3a8b3a; padding: 10px 12px; margin: 10px 0; }
+  .warn { background: #fffaf0; border: 1px solid #f0dfb8; border-left: 4px solid #d19a00; padding: 10px 12px; margin: 10px 0; }
+  code, pre { font-family: "DejaVu Sans Mono", "Courier New", monospace; font-size: 9.5pt; }
+  pre { background: #f6f6f6; border: 1px solid #e0e0e0; padding: 8px 10px; white-space: pre-wrap; word-wrap: break-word; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+  th, td { border: 1px solid #cfd8dc; padding: 6px 8px; vertical-align: top; }
+  th { background: #eef4f8; color: #0b3d62; text-align: left; }
+  .small { font-size: 9.5pt; color: #444; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>push_swap &mdash; Project Explanation</h1>
+<p class="meta">Project: <code>/home/hibaelidrysylinux/fix/push_swap</code> &nbsp;|&nbsp; Date: 2026-12-07 &nbsp;|&nbsp; Status: builds clean, Norminette OK</p>
+
+<div class="ok">
+<strong>Summary:</strong> Your original sorting logic was preserved. The work focused on (1) making the code pass 42 Norminette rules, and (2) fixing real bugs (safety, behavior edge cases, and resource handling) without changing how the algorithms sort.
+</div>
+
+<h2>1. What the program does</h2>
+<p><code>push_swap</code> sorts a list of integers using two stacks (<strong>A</strong> and <strong>B</strong>) and a limited set of operations. It prints the operations to standard output. With the <code>--bench</code> flag, it also prints statistics to standard error.</p>
+
+<h3>Supported flags</h3>
+<table>
+  <tr><th>Flag</th><th>Meaning</th></tr>
+  <tr><td><code>--simple</code></td><td>Forces the simple strategy (O(n&sup2;)).</td></tr>
+  <tr><td><code>--medium</code></td><td>Forces the chunk/rank strategy (O(n&radic;n)).</td></tr>
+  <tr><td><code>--complex</code></td><td>Forces the radix/binary strategy (O(n log n)).</td></tr>
+  <tr><td><code>--adaptive</code></td><td>Chooses a strategy based on the input disorder.</td></tr>
+  <tr><td><code>--bench</code></td><td>Prints disorder, strategy, total ops and op counts to <code>stderr</code>.</td></tr>
+</table>
+<p class="small">Flags can be combined (e.g. <code>--bench --simple</code> or <code>--simple --bench</code>). If no strategy flag is given, the program behaves like adaptive mode (<code>noflag</code> &rarr; adaptive).</p>
+
+<h3>Input rules / errors</h3>
+<ul>
+  <li>Arguments are integers (space-separated or quoted).</li>
+  <li>Duplicates are rejected.</li>
+  <li>Values outside <code>INT_MIN..INT_MAX</code> are rejected.</li>
+  <li>Invalid input prints <code>Error</code> to <code>stderr</code>.</li>
+  <li>An already-sorted input produces no operations.</li>
+</ul>
+
+<h2>2. How the code is organized (files)</h2>
+<table>
+  <tr><th>File(s)</th><th>Responsibility</th></tr>
+  <tr><td><code>main.c</code></td><td>Program entry: init state, load/parse input, run sort, print bench, free memory.</td></tr>
+  <tr><td><code>parsing.c</code>, <code>parsing_utils.c</code></td><td>Token counting, splitting numbers, duplicate checks (string/int).</td></tr>
+  <tr><td><code>input.c</code>, <code>flags.c</code>, <code>convert.c</code></td><td>Join argv into one string, detect flags, convert strings to <code>int</code> array with validation.</td></tr>
+  <tr><td><code>list.c</code>, <code>list_utils.c</code></td><td>Linked-list stack primitives: create, add, delete, size, build list from array.</td></tr>
+  <tr><td><code>push_swap.c</code></td><td>Core stack moves: swap/push/rotate/reverse-rotate (with optional printing).</td></tr>
+  <tr><td><code>operations_swap/push/rotate/reverse.c</code></td><td>Named operations (<code>sa</code>, <code>pb</code>, <code>ra</code>, <code>rrr</code>...) used by algorithms.</td></tr>
+  <tr><td><code>disorder.c</code></td><td>Computes the disorder ratio (how "unsorted" the input is).</td></tr>
+  <tr><td><code>sorting.c</code></td><td>Strategy selection (adaptive/simple/medium/complex).</td></tr>
+  <tr><td><code>sorting/simple_sort.c</code>, <code>sorting/sort_utils.c</code></td><td>Simple insertion-style sort using stack B + helpers (<code>rotate_to</code>).</td></tr>
+  <tr><td><code>sorting/medium_sort.c</code>, <code>sorting/chunk_utils.c</code>, <code>sorting/rank_utils.c</code></td><td>Chunk-based sort using ranks.</td></tr>
+  <tr><td><code>sorting/complex_sort.c</code></td><td>Binary/radix sort using ranks and bit digits.</td></tr>
+  <tr><td><code>bench.c</code></td><td>Bench output formatting.</td></tr>
+  <tr><td><code>supp/helpers.c</code>, <code>supp/ft_itoa.c</code></td><td>Utility functions (<code>ft_strlen</code>, <code>ft_atoi</code>, <code>ft_strcmp</code>, <code>ft_itoa</code>).</td></tr>
+  <tr><td><code>ft_printf/*</code></td><td>Local printf implementation used for output.</td></tr>
+  <tr><td><code>push_swap.h</code>, <code>Makefile</code></td><td>Types/prototypes and build rules.</td></tr>
+</table>
+
+<h2>3. Data structures</h2>
+<h3>Stack node (<code>t_list</code>)</h3>
+<pre>struct s_list {
+    int     data;   // the actual number
+    int     rank;   // position in sorted order (used by medium/complex)
+    int     digit;  // current binary digit (used by complex/radix)
+    t_list  *next;
+};</pre>
+
+<h3>State (<code>t_state</code>)</h3>
+<p>Holds everything needed by <code>main</code>: stacks <code>a</code>/<code>b</code>, ops counters, selected flags, bench flag, input count, and disorder. This keeps <code>main</code> small (Norm-friendly) and centralizes cleanup.</p>
+
+<h3>Operation counters (<code>t_ops</code> enum)</h3>
+<p>An <code>int ops[12]</code> array stores counts for <code>SA, SB, SS, PA, PB, RA, RB, RR, RRA, RRB, RRR, ALL</code>. Each operation increments its counter when it actually executes.</p>
+
+<div class="pb"></div>
+
+<h2>4. Algorithm explanation (your logic, unchanged)</h2>
+
+<h3>4.1 Disorder (used by adaptive mode)</h3>
+<p><code>compute_disorder</code> counts how many pairs are inverted (<code>a</code> appears before <code>b</code> but <code>a &gt; b</code>) and divides by total pairs:</p>
+<pre>disorder = mistakes / total_pairs    (0.0 = sorted, 1.0 = fully reversed)</pre>
+<p>Adaptive selection (same thresholds as before):</p>
+<ul>
+  <li><code>disorder &lt; 0.2</code> &rarr; <strong>simple</strong></li>
+  <li><code>0.2 &lt;= disorder &lt; 0.5</code> &rarr; <strong>medium</strong></li>
+  <li><code>disorder &gt;= 0.5</code> &rarr; <strong>complex</strong></li>
+</ul>
+
+<h3>4.2 Simple strategy (O(n&sup2;))</h3>
+<p>Insertion-style sorting using stack B:</p>
+<ol>
+  <li>Push the first element from A to B.</li>
+  <li>For each remaining element in A, find the position in B where it "fits" (keeping B in a circular sorted order), rotate B to that position (<code>rotate_to</code> uses <code>rb</code> or <code>rrb</code> depending on the shorter path), then <code>pb</code>.</li>
+  <li>Rotate B so its maximum is on top.</li>
+  <li>Push everything back to A (<code>pa</code>). A becomes sorted.</li>
+</ol>
+<p class="small">This is good for small inputs / low disorder.</p>
+
+<h3>4.3 Medium strategy (O(n&radic;n)) &mdash; chunking by rank</h3>
+<ol>
+  <li><strong>Rank</strong> each value: rank = number of elements smaller than it (0..n-1). This normalizes values.</li>
+  <li>Split ranks into <code>sqrt(n)</code> chunks. For each chunk range, scan A and <code>pb</code> elements whose rank is inside the chunk; otherwise <code>ra</code>.</li>
+  <li>Rebuild A by pushing back from B in descending rank order: find rank <code>n-1</code>, rotate B to it, <code>pa</code>, repeat down to 0.</li>
+</ol>
+<p class="small">Ranking makes the algorithm independent of the actual numeric values (only their order matters).</p>
+
+<h3>4.4 Complex strategy (O(n log n)) &mdash; binary radix</h3>
+<ol>
+  <li>Rank all elements (0..n-1).</li>
+  <li>For each bit position (from least significant bit to most significant): compute the current bit (<code>digit</code>) for nodes in A; push nodes with bit 0 to B (<code>pb</code>), rotate nodes with bit 1 (<code>ra</code>); then push everything back from B to A (<code>pa</code>).</li>
+  <li>After processing all bits, A is sorted.</li>
+</ol>
+<p class="small">This gives stable, predictable performance for large/reversed inputs.</p>
+
+<h2>5. Bugs fixed (logic preserved)</h2>
+<table>
+  <tr><th>Issue</th><th>Why it mattered</th><th>Fix</th></tr>
+  <tr><td><code>ft_atoi</code> overflow on very long numbers</td><td>Multiplying a <code>long</code> past its limit is undefined behavior; could mis-parse input.</td><td>Added an overflow check before <code>nbr = nbr * 10 + digit</code>, then still validated against <code>INT_MIN/INT_MAX</code>.</td></tr>
+  <tr><td><code>ss</code> / <code>rr</code> / <code>rrr</code> printed even when impossible</td><td>They called swaps/rotates and printed the combined op name even if one stack was too small, producing incorrect op output.</td><td>Now they check both stack sizes first; only execute and print when the combined operation is valid.</td></tr>
+  <tr><td><code>ft_strcmp</code> sign was reversed</td><td>Non-standard return value; worked by accident in places that only tested for zero, but was a latent bug.</td><td>Changed to standard <code>(unsigned char)*s1 - (unsigned char)*s2</code> semantics.</td></tr>
+  <tr><td>Pointer <code>0x</code> printed to stdout</td><td><code>ft_printf</code> supports an fd argument; pointer prefix ignored it.</td><td><code>write(std, "0x", 2)</code> instead of writing to fd 1.</td></tr>
+  <tr><td>Unreachable code in <code>ft_handle_format</code></td><td>Dead code after a <code>return</code>; also a norm/quality issue.</td><td>Removed the unreachable lines.</td></tr>
+  <tr><td><code>ft_split</code> missing NULL check</td><td>If <code>malloc</code> failed, the code would dereference NULL.</td><td>Added allocation check.</td></tr>
+  <tr><td><code>compute_disorder</code> on NULL</td><td>Defensive safety for empty list.</td><td>Returns <code>0</code> when <code>head</code> is NULL.</td></tr>
+  <tr><td>Error/memory paths</td><td>Leaks on some failure paths (parse/alloc errors) were possible.</td><td>Centralized cleanup in <code>main</code> (<code>free_state</code>) and ensured frees on conversion/split errors.</td></tr>
+</table>
+
+<h2>6. Norminette / 42 norm fixes (what changed)</h2>
+<ul>
+  <li><strong>42 headers</strong> added to all <code>.c</code> and <code>.h</code> files.</li>
+  <li><strong>Indentation</strong> converted to tabs; variable declarations aligned.</li>
+  <li><strong>Line length</strong> kept within 80 columns.</li>
+  <li><strong>Function length</strong> kept within 25 lines.</li>
+  <li><strong>Max 5 functions per file</strong>: split large files (notably operations and parsing/helpers).</li>
+  <li><strong>Max 4 parameters</strong>: refactored bench/printf helpers and chunk handling (used a <code>t_chunk</code> struct).</li>
+  <li><strong>Max 5 variables per function</strong>: split logic into helpers / used <code>t_state</code>.</li>
+  <li><strong>Comments inside functions</strong> removed.</li>
+  <li><strong>Spacing/formatting</strong> rules fixed (spaces before parens/after keywords, return parentheses, empty lines, etc.).</li>
+  <li><strong>Header protection / preprocessor indentation</strong> fixed in <code>push_swap.h</code>.</li>
+  <li><strong>Makefile</strong> updated to compile the new split files.</li>
+</ul>
+
+<div class="warn">
+<strong>Note about behavior:</strong> I compared the refactored binary against the original (built from the Git HEAD version) on the same random inputs and flag combinations. Outputs, errors, and exit codes matched.
+</div>
+
+<h2>7. How to build &amp; run</h2>
+<pre>make            # build
+make re         # rebuild
+make clean      # remove objects
+make fclean     # remove objects + binary
+
+./push_swap 3 2 1
+./push_swap --simple 5 4 3 2 1
+./push_swap --medium 5 4 3 2 1
+./push_swap --complex 5 4 3 2 1
+./push_swap --adaptive 3 2 1
+./push_swap --bench --complex 5 4 3 2 1
+ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG</pre>
+
+<h2>8. Verification performed</h2>
+<ul>
+  <li><code>norminette .</code> &rarr; all files <strong>OK</strong>.</li>
+  <li><code>make re</code> with <code>-Wall -Wextra -Werror</code> &rarr; success.</li>
+  <li>Randomized tests (many sizes/cases) against <code>checker_linux</code> for all strategies &rarr; <strong>OK</strong>.</li>
+  <li>Comparison with the original version (same inputs/flags) &rarr; identical output/behavior.</li>
+  <li>Valgrind on normal, error, and bench cases &rarr; <strong>0 errors, no leaks</strong>.</li>
+</ul>
+
+</div>
+</body>
+</html>

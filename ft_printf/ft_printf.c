@@ -55,17 +55,16 @@ int	ft_putnbr_signed(long long nbr, const char *base, int std)
 	return (count + putnbr_convert(n, base, std));
 }
 
-int	ft_putnbr_base(void *s, const char *base,
-		int is_pointer, int is_unsigned, int std)
+int	ft_putnbr_base(void *s, const char *base, int mode, int std)
 {
 	long long			*nbr;
 	unsigned long long	*unbr;
 	int					count;
 
 	count = 0;
-	if (is_pointer)
+	if (mode == 2)
 		count = putnbr_convert((uintptr_t)s, base, std);
-	else if (is_unsigned)
+	else if (mode == 1)
 	{
 		unbr = (unsigned long long *)s;
 		count = putnbr_convert(*unbr, base, std);

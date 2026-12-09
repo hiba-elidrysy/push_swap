@@ -18,14 +18,13 @@
 # include <stddef.h>
 # include <stdint.h>
 
-int		ft_printf(const char *s,int std, ...);
+int		ft_printf(const char *s, int std, ...);
 int		ft_print_char(va_list args, char format, int std);
 int		ft_print_str(va_list args, int std);
 int		ft_print_pointer(va_list args, int std);
 int		ft_print_number(va_list args, char format, int std);
 int		ft_handle_format(va_list args, char format, int std);
 int		ft_putnbr_signed(long long nbr, const char *base, int std);
-int		ft_putnbr_base(void *s, const char *base,
-			int is_pointer, int is_unsigned, int std);
+int		ft_putnbr_base(void *s, const char *base, int mode, int std);
 
 #endif
